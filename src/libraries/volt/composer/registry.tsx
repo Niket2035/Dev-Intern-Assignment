@@ -54,8 +54,8 @@ import {
   SAMPLE_RECEIPT_ITEMS,
   SAMPLE_SESSION,
   SAMPLE_STATIONS,
+  SAMPLE_TARIFF_NOTES,
 } from '../../../components/data';
-import { SAMPLE_TARIFF_NOTES } from '../../../components/tariffs';
 import type { ChargerStatus } from '../../../components/status';
 import { ALL_STATUSES, STATUS_LABELS } from '../../../components/status';
 import { GLOBAL_TOKENS } from '../../../tokens/global';
