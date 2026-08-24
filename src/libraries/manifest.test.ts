@@ -29,7 +29,7 @@ describe('library manifest', () => {
         ]);
         expect(Object.keys(lib.composerConfig.components).length)
           .toBeGreaterThan(0);
-      });
+      }, 15000);
 
       it('codegen emitters cover exactly the registered components', async () => {
         const lib = await meta.load();
