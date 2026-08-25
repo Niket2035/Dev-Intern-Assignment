@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { VOLT_CODEGEN } from '../libraries/volt/composer/codegen';
 import { pascalCase, puckDataToJsx } from './codegen';
+import type { CodegenPack } from './codegen';
 import type { Data } from '@puckeditor/core';
 
 const puckDataToJsxVolt = (data: Data, name: string) =>
@@ -205,5 +206,37 @@ export function QuickActionsScreen() {
       root: { props: {} },
     };
     expect(puckDataToJsxVolt(data, 'Bare')).not.toContain('Page');
+  });
+
+  it('groups fixture imports by module when a screen uses mixed fixture sources', () => {
+    const MIXED_PACK: CodegenPack = {
+      emitters: {
+        One: (_p, ctx) => {
+          ctx.fixtures.add('FIX_A');
+          return { name: 'One', attrs: [], children: [] };
+        },
+        Two: (_p, ctx) => {
+          ctx.fixtures.add('FIX_B');
+          return { name: 'Two', attrs: [], children: [] };
+        },
+      },
+      importSources: {
+        './x': ['One', 'Two'],
+      },
+      fixtures: {
+        FIX_A: './a',
+        FIX_B: './b',
+      },
+    };
+    const data: Data = {
+      content: [
+        { type: 'One', props: { id: '1' } },
+        { type: 'Two', props: { id: '2' } },
+      ],
+      root: { props: {} },
+    };
+    const jsx = puckDataToJsx(data, 'Mixed fixtures', MIXED_PACK);
+    expect(jsx).toContain("import { FIX_A } from './a';");
+    expect(jsx).toContain("import { FIX_B } from './b';");
   });
 });

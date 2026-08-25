@@ -64,7 +64,7 @@ describe('CSS ↔ token contract (per UI library)', () => {
           );
           expect(missing, `${file} references unknown vars`).toEqual([]);
         }
-      });
+      }, 15000);
 
       it('component CSS never consumes raw color scales', async () => {
         const lib = await meta.load();

@@ -1,5 +1,6 @@
 import type { ConnectorType, Freshness } from './atoms';
 import type { ChargerStatus } from './status';
+export { SAMPLE_TARIFF_NOTES } from './tariffs';
 
 export type { Freshness };
 
